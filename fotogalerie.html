@@ -28,15 +28,37 @@
     .gallery-clip video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #18221d; border-radius: .5rem; }
     .gallery-clip figcaption { margin-top: .75rem; color: var(--moss); font-size: .9rem; line-height: 1.6; }
   
+    .photo-gallery {
+      grid-auto-rows: auto;
+      align-items: start;
+    }
+
+    .photo-gallery > .gallery-item {
+      grid-row: auto;
+    }
+
+    .photo-gallery > .gallery-item:not(.gallery-video) {
+      grid-column: auto;
+    }
+
+    .photo-gallery > .gallery-item img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .photo-gallery > .gallery-item:hover img {
+      transform: none;
+    }
+
+    .photo-gallery > .gallery-video video {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
     #verfassungstag-2026 .verfassungstag-featured {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-bottom: 1.5rem;
-    }
-    #verfassungstag-2026 .verfassungstag-featured img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: auto;
-      object-fit: contain;
     }
     #verfassungstag-2026 .verfassungstag-featured figcaption { margin-top: .5rem; }
     @media (max-width: 680px) {
