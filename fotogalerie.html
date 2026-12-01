@@ -27,7 +27,22 @@
     .gallery-clip { margin: 0; min-width: 0; }
     .gallery-clip video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #18221d; border-radius: .5rem; }
     .gallery-clip figcaption { margin-top: .75rem; color: var(--moss); font-size: .9rem; line-height: 1.6; }
-  </style>
+  
+    #verfassungstag-2026 .verfassungstag-featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 1.5rem;
+    }
+    #verfassungstag-2026 .verfassungstag-featured img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+    #verfassungstag-2026 .verfassungstag-featured figcaption { margin-top: .5rem; }
+    @media (max-width: 680px) {
+      #verfassungstag-2026 .verfassungstag-featured { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>
 <link rel="stylesheet" href="projektwechsel.css?v=20261117">
 </head>
 
@@ -106,15 +121,17 @@
         <p class="eyebrow"><time datetime="2026-11-30">30. November 2026</time> · München</p>
         <h2 id="verfassungstag-title">80 Jahre Bayerische Verfassung</h2>
         <p>Am Vormittag des 30. November 2026 durften wir am Festakt zum 80-jährigen Jubiläum der Bayerischen Verfassung und am anschließenden Staatsempfang im Sudetendeutschen Haus in München teilnehmen.</p>
-        <p>Zum Programm gehörten Beiträge von Ulrike Scharf, Manuel Knoll und Tobias Reiß. Im Rahmen des Festakts wurde auch der Verfassungspreis „Jugend für Bayern“ an die Paneuropa-Jugend Deutschland verliehen.</p>
+        <p>Sozialministerin Ulrike Scharf hielt die Festrede. Manuel Knoll, Staatsminister für Jugend und Demokratie, sprach ebenfalls beim Festakt. Gemeinsam überreichten sie der Paneuropa-Jugend Deutschland den Verfassungspreis „Jugend für Bayern“. Zum Programm gehörte auch ein Grußwort des Ersten Vizepräsidenten des Bayerischen Landtags, Tobias Reiß.</p>
         <p>Besonders wertvoll war für uns die persönliche Begegnung mit Charlotte Knobloch, Holocaust-Überlebende und Zeitzeugin. Gerade für unsere Arbeit mit Zeitzeugen hat uns dieser Austausch gezeigt, wie wichtig es ist, persönliche Erinnerungen festzuhalten und weiterzugeben. Vielen Dank für die Einladung und die vielen Gespräche!</p>
+      </div>
+      <div class="photo-gallery verfassungstag-featured">
+        <figure class="gallery-item"><img src="galerie/verfassungstag-2026-empfang.jpeg" alt="Mitglieder des Projektseminars mit Ulrike Scharf beim Empfang" width="1280" height="1198" loading="lazy"><figcaption>Mit Sozialministerin Ulrike Scharf beim Empfang im Sudetendeutschen Haus.</figcaption></figure>
+        <figure class="gallery-item"><img src="galerie/verfassungstag-2026-rednerpult.jpeg" alt="Gruppenfoto vor dem Rednerpult" width="1568" height="1600" loading="lazy"><figcaption>Gruppenfoto vor dem Rednerpult beim Festakt.</figcaption></figure>
       </div>
       <div class="photo-gallery">
         <figure class="gallery-item"><img src="galerie/verfassungstag-2026-buehne.jpeg" alt="Gruppenfoto auf der Bühne" width="1124" height="1280" loading="lazy"></figure>
-        <figure class="gallery-item"><img src="galerie/verfassungstag-2026-empfang.jpeg" alt="Gruppenfoto beim Empfang" width="1280" height="1198" loading="lazy"></figure>
         <figure class="gallery-item"><img src="galerie/verfassungstag-2026-begegnung.jpeg" alt="Begegnung beim Empfang" width="1110" height="1280" loading="lazy"></figure>
         <figure class="gallery-item"><img src="galerie/verfassungstag-2026-gespraech.jpeg" alt="Gespräch zwischen Gästen" width="960" height="1280" loading="lazy"></figure>
-        <figure class="gallery-item"><img src="galerie/verfassungstag-2026-rednerpult.jpeg" alt="Gruppenfoto vor dem Rednerpult" width="1568" height="1600" loading="lazy"></figure>
       </div>
       <div class="gallery-clips" aria-label="Videos vom Bayerischen Verfassungstag">
         <figure class="gallery-clip"><video controls playsinline preload="none" aria-label="Eindrücke vom Verfassungstag, Clip 1"><source src="galerie/verfassungstag-2026-clip-1.mp4" type="video/mp4"></video><figcaption>Eindrücke vom Verfassungstag · Clip 1</figcaption></figure>
