@@ -1,0 +1,63 @@
+.team-page, .profile-page {
+  --moss: var(--blue);
+}
+
+.team-content h1, .team-intro {
+  margin-bottom: 32px;
+}
+
+.team-roles {
+  padding-top: 24px;
+  padding-left: 0;
+}
+
+.team-role {
+  grid-template-columns: minmax(0, 245px) minmax(0, 1fr);
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.team-role dt {
+  font-weight: 600;
+}
+
+.profile-hero {
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+}
+
+.profile-portrait {
+  max-width: 380px;
+}
+
+.profile-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: var(--sand);
+  color: var(--muted);
+}
+
+.profile-page .profile-story {
+  margin-top: clamp(36px, 7vw, 72px);
+}
+
+.profile-page .profile-photos {
+  display: block;
+  max-width: 760px;
+}
+
+@media (max-width: 760px) {
+  .profile-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .profile-heading {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .team-role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
