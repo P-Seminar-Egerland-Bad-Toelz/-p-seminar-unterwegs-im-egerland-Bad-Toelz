@@ -390,5 +390,3 @@ document.addEventListener('keydown', (event) => {
     }
 
 });
-
-void import(new URL("design-motion.js", document.currentScript.src));

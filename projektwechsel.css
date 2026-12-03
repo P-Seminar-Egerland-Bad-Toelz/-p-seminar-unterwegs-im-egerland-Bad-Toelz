@@ -169,19 +169,78 @@ span.coming-number.ui-arrow { font-size: clamp(2.5rem, 5vw, 4.5rem); }
   .gallery-item[role="button"]::after { opacity: 1; transform: none; }
 }
 
+/* Link the two layers to scroll position and preserve the original image framing. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal="ready"] { opacity: .15; translate: 0 24px; }
-  [data-reveal="shown"] {
-    animation: content-slide-in .68s cubic-bezier(.22, 1, .36, 1) backwards;
-    animation-delay: var(--reveal-delay, 0s);
-  }
-  [data-reveal]:is(:focus-visible, :has(:focus-visible), :target) {
-    opacity: 1;
-    translate: none;
-    animation: none;
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    main :is(h2, .team-role > h3) {
+      --section-travel: clamp(12px, 2.4vw, 26px);
+      animation: section-arrival linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 100%;
+    }
+
+    #trailer-title {
+      --section-travel: clamp(16px, 3.2vw, 38px);
+    }
+
+    :is(main h2, main .team-role > h3):is(:target, :focus-within),
+    :target :is(h2, .team-role > h3) {
+      animation: none;
+    }
+
+    .hero .hero-content,
+    .home-hero h1 {
+      --title-travel: clamp(32px, 5vw, 76px);
+      animation: title-departure linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px min(64vh, 550px);
+    }
+
+    .hero .hero-overlay {
+      animation: photo-light linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px min(64vh, 550px);
+    }
+
+    .home-hero::after {
+      animation: ring-depth linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px min(64vh, 550px);
+    }
+
+    @media (max-width: 850px) {
+      .hero .hero-content { animation: none; }
+      .hero .hero-content h1 {
+        --title-travel: 12px;
+        animation: title-departure linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px min(36vh, 220px);
+      }
+      .home-hero h1 { --title-travel: 24px; }
+    }
+
+    .hero .hero-content:has(:focus-visible) {
+      animation: none;
+    }
   }
 }
-@keyframes content-slide-in {
-  from { opacity: .15; translate: 0 24px; }
-  to { opacity: 1; translate: none; }
+
+@keyframes section-arrival {
+  from { translate: 0 var(--section-travel); opacity: .76; }
+  to { translate: none; opacity: 1; }
+}
+
+@keyframes title-departure {
+  from { translate: none; }
+  to { translate: 0 calc(-1 * var(--title-travel)); }
+}
+
+@keyframes photo-light {
+  from { opacity: 1; }
+  to { opacity: .9; }
+}
+
+@keyframes ring-depth {
+  from { translate: none; }
+  to { translate: 0 42px; }
 }
