@@ -37,9 +37,21 @@
       grid-row: auto;
     }
 
-    .photo-gallery > .gallery-item::after {
-      content: none;
+    .photo-gallery > .gallery-item[role="button"]::after {
+      right: .6rem;
+      bottom: .6rem;
+      width: 28px;
+      height: 28px;
+      background-size: 15px;
+      background-color: rgb(29 44 40 / .66);
+      opacity: 0;
+      transform: none;
     }
+
+    .photo-gallery > .gallery-item.gallery-hint-visible::after,
+    .photo-gallery > .gallery-item[role="button"]:focus-visible::after { opacity: 1; }
+
+    body:has(.lightbox.open) .photo-gallery > .gallery-item[role="button"]::after { opacity: 0; }
 
     .photo-gallery > .gallery-item:not(.gallery-video) {
       grid-column: auto;
@@ -69,7 +81,7 @@
       #verfassungstag-2026 .verfassungstag-featured { grid-template-columns: minmax(0, 1fr); }
     }
 </style>
-<link rel="stylesheet" href="projektwechsel.css?v=20261203-kapitel">
+<link rel="stylesheet" href="projektwechsel.css?v=20261203-uebergang">
 </head>
 
 <body>
@@ -695,7 +707,7 @@
 </div>
 
 
-<script src="script.js?v=20261203-kapitel"></script>
+<script src="script.js?v=20261203-uebergang"></script>
 
 </body>
 </html>

@@ -174,6 +174,41 @@ const lightboxClose = document.querySelector('.lightbox-close');
 const lightboxPrev = document.querySelector('.lightbox-prev');
 const lightboxNext = document.querySelector('.lightbox-next');
 
+let hintedPhoto;
+let hintTimeout;
+const galleryPhotoSelector = '.photo-gallery > .gallery-item[role="button"]';
+
+function hideGalleryHint() {
+    clearTimeout(hintTimeout);
+    hintedPhoto?.classList.remove('gallery-hint-visible');
+    hintedPhoto = null;
+}
+
+function showGalleryHint(photo) {
+    hideGalleryHint();
+    hintedPhoto = photo;
+    photo.classList.add('gallery-hint-visible');
+    hintTimeout = setTimeout(hideGalleryHint, 850);
+}
+
+document.addEventListener('pointerover', (event) => {
+    const photo = event.target.closest(galleryPhotoSelector);
+    if (event.pointerType === 'mouse' && photo && !photo.contains(event.relatedTarget)) {
+        showGalleryHint(photo);
+    }
+});
+
+document.addEventListener('pointerout', (event) => {
+    if (event.pointerType === 'mouse' && hintedPhoto?.contains(event.target) && !hintedPhoto.contains(event.relatedTarget)) {
+        hideGalleryHint();
+    }
+});
+
+document.addEventListener('pointerdown', (event) => {
+    const photo = event.target.closest(galleryPhotoSelector);
+    if (event.pointerType !== 'mouse' && photo) showGalleryHint(photo);
+}, { passive: true });
+
 let currentImage = 0;
 let previousFocus = null;
 let previousOverflow = "";
@@ -189,6 +224,7 @@ function openLightbox(index) {
         return;
     }
 
+    hideGalleryHint();
     const wasOpen = lightbox.classList.contains('open');
     if (!wasOpen) {
         previousFocus = document.activeElement;
@@ -390,4 +426,4 @@ document.addEventListener('keydown', (event) => {
     }
 
 });
-void import(new URL("chapter-motion.js", document.currentScript.src));
+void import(new URL("chapter-motion.js?v=20261203-uebergang", document.currentScript.src));

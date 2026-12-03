@@ -9,6 +9,8 @@ const headings = [...document.querySelectorAll([
 ].join(", "))].filter((element, _, all) => !all.some((parent) => parent !== element && parent.contains(element)));
 const offsets = new Map();
 let frame = 0;
+let visualScroll = scrollY;
+let lastFrameTime;
 
 function applyMotion(element, offset, opacity = 1) {
   if (!element) return;
@@ -30,15 +32,33 @@ function applyMotion(element, offset, opacity = 1) {
   offsets.set(element, { position, alpha });
 }
 
-function updateMotion() {
+function updateMotion(time) {
   frame = 0;
   if (reducedMotion.matches) return;
   const height = innerHeight;
-  const progress = Math.min(1, Math.max(0, scrollY / Math.min(height * .66, 560)));
+  const scroll = Math.max(0, scrollY);
+  const elapsed = lastFrameTime === undefined ? 1000 / 60 : Math.min(time - lastFrameTime, 50);
+  const scrollDelta = scroll - visualScroll;
+  visualScroll += scrollDelta * (1 - Math.exp(-elapsed / 48));
+  if (Math.abs(scrollDelta) > height || Math.abs(scroll - visualScroll) < .35) {
+    visualScroll = scroll;
+  }
+  const remainingScroll = scroll - visualScroll;
+  lastFrameTime = time;
+
+  const normalized = Math.min(1, visualScroll / Math.min(height * .47, 375));
+  const progress = 1 - (1 - normalized) ** 1.55;
   const title = heroCopy && !narrow.matches ? heroCopy : subpageTitle;
-  const titleDistance = narrow.matches ? (heroCopy ? 30 : 52) : (hero ? 162 : 102);
+  const titleDistance = narrow.matches ? (heroCopy ? 35 : 100) : (heroCopy ? 174 : 185);
+  const titleOffset = -progress * titleDistance;
+  const titleTop = title
+    ? title.getBoundingClientRect().top - (offsets.get(title)?.position ?? 0)
+    : 0;
+  const titleOpacity = !hero && progress > 0
+    ? Math.max(.22, Math.min(1, (titleTop + titleOffset + 105) / 140))
+    : 1;
   const changes = headings.map((element) => {
-    const top = element.getBoundingClientRect().top - (offsets.get(element)?.position ?? 0);
+    const top = element.getBoundingClientRect().top - (offsets.get(element)?.position ?? 0) + remainingScroll;
     const entered = Math.max(0, Math.min(1, (height - top) / (height * .29)));
     const remaining = (1 - entered) ** 2;
     const distance = element.matches("h2") ? (narrow.matches ? 24 : 38) : (narrow.matches ? 36 : 68);
@@ -47,10 +67,16 @@ function updateMotion() {
 
   if (heroCopy && title !== heroCopy) applyMotion(heroCopy, 0);
   if (title !== subpageTitle) applyMotion(subpageTitle, 0);
-  applyMotion(title, -progress * titleDistance);
+  applyMotion(title, titleOffset, titleOpacity);
   hero?.style.setProperty("--hero-veil", 1 - progress * .24);
   hero?.style.setProperty("--ring-travel", `${progress * 102}px`);
   for (const change of changes) applyMotion(...change);
+
+  if (Math.abs(remainingScroll) >= .35) {
+    scheduleMotion();
+  } else {
+    lastFrameTime = undefined;
+  }
 }
 
 function scheduleMotion() {
@@ -62,6 +88,7 @@ addEventListener("resize", scheduleMotion, { passive: true });
 addEventListener("load", scheduleMotion);
 reducedMotion.addEventListener("change", () => {
   if (!reducedMotion.matches) {
+    visualScroll = scrollY;
     scheduleMotion();
     return;
   }
