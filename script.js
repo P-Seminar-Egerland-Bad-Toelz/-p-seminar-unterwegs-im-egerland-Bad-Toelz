@@ -390,3 +390,4 @@ document.addEventListener('keydown', (event) => {
     }
 
 });
+void import(new URL("chapter-motion.js", document.currentScript.src));
