@@ -150,6 +150,13 @@ if (menuButton && navigation) {
             isOpen ? 'true' : 'false'
         );
     });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !navigation.classList.contains('open')) return;
+        navigation.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.focus();
+    });
 }
 
 
@@ -385,3 +392,5 @@ document.addEventListener('keydown', (event) => {
     }
 
 });
+
+void import(new URL("design-arrows.js", document.currentScript.src));

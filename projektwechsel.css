@@ -1,1 +1,139 @@
 .project-brand{position:relative;flex-shrink:0;padding-block:10px}.project-switch{font-size:12px;letter-spacing:.02em;line-height:1.4}.project-switch summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:32px;width:fit-content;border-bottom:1px solid currentColor}.project-switch summary::-webkit-details-marker{display:none}.project-switch nav{position:absolute;top:100%;left:0;z-index:100;min-width:260px;max-width:calc(100vw - 40px);padding:8px;background:var(--paper,#f7f9fc);color:var(--ink,#132a45);border:1px solid var(--line,#cedbe7);box-shadow:0 12px 32px #10253f22}.project-switch nav a{display:block;padding:14px 12px;font-size:14px;text-decoration:none}.project-switch nav a:hover,.project-switch nav a[aria-current]{background:var(--sand,#e6eef8)}.project-switch :focus-visible{outline:3px solid #619bd5;outline-offset:3px}@media(max-width:420px){.project-brand .brand{font-size:14px}.project-brand .brand-image{width:38px;height:38px}}
+/* Shared visual refinements for Egerland and Isergebirge. */
+:root {
+  --ui-accent: var(--moss, var(--blue));
+  --ui-gutter: clamp(1.25rem, 7vw, 8rem);
+}
+
+body { line-height: 1.7; }
+.iser-header ~ main :is(h1, h2) {
+  font-family: Georgia, serif;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+:is(.hero-content, .home-hero, .subhero) h1 { text-wrap: balance; }
+:is(.intro-grid, .intro, .story-copy, .reading-text) p { max-inline-size: 68ch; }
+
+.site-header { border-bottom-color: color-mix(in srgb, var(--line) 75%, transparent); }
+:is(.main-nav, .iser-nav) a { font-weight: 600; }
+:is(.main-nav, .iser-nav) a:is(:hover, .active, [aria-current="page"]) {
+  color: var(--ui-accent);
+  border-bottom-color: currentColor;
+}
+.site-header .menu-button, .iser-header .iser-menu {
+  padding-inline: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.project-switch summary { border-bottom-color: var(--line); }
+.project-switch summary:hover { border-bottom-color: var(--ui-accent); }
+.project-switch nav { border-radius: 4px; }
+.project-switch nav a + a { border-top: 1px solid var(--line); }
+.project-switch summary > span {
+  font-size: 0;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.project-switch[open] summary > span { transform: translateY(2px) rotate(225deg); }
+
+a.button {
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  gap: clamp(.65rem, 2vw, 1.25rem);
+  border-radius: 4px;
+  padding: .75rem 1.15rem;
+}
+a.text-link { text-underline-offset: .25em; }
+:is(a.button, a.text-link, .round-link, .main-nav a, .iser-nav a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+a.button:focus-visible { outline-color: var(--ui-accent); }
+:is(.hero, .contact-banner, .home-hero) a:focus-visible { outline-color: #fff; }
+
+span.ui-arrow {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: 1rem;
+  vertical-align: -.12em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h13m-5-5 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: inherit;
+  transform: rotate(var(--arrow-angle, 0deg));
+  /* Keep the fallback glyph in the DOM while the mask supplies its shape. */
+  text-indent: 200%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ui-arrow[data-direction="left"] { --arrow-angle: 180deg; }
+.ui-arrow[data-direction="up-right"] { --arrow-angle: -45deg; }
+.ui-arrow[data-direction="down"] { --arrow-angle: 90deg; }
+.ui-arrow[data-direction="up"] { --arrow-angle: -90deg; }
+.site-tools .to-top:has(.ui-arrow)::before { content: none; }
+@media (forced-colors: active) {
+  span.ui-arrow {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}
+.round-link:hover { background-color: #ffffff19; }
+
+:is(.media-grid, .sponsors-grid) { column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+.media-grid > .media-card,
+.sponsors-grid > .sponsor-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.media-grid > .media-card { padding-inline: 0; }
+.sponsor-card > .sponsor-card-copy { padding-inline: 0; }
+
+@media (max-width: 700px) {
+  .site-header { padding-inline: var(--ui-gutter); gap: .75rem; }
+  .iser-header .header-top { gap: .75rem; }
+  .iser-header .iser-brand { overflow-wrap: anywhere; }
+  .gallery-heading h2 { overflow-wrap: anywhere; }
+  main .section:not(.subhero) { padding-block: clamp(3rem, 9vw, 4.25rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a.button, .round-link, .main-nav a, .iser-nav a) {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .ui-arrow { transition: translate .18s ease; }
+  @media (hover: hover) {
+    a:hover > .ui-arrow { translate: 3px 0; }
+    a:hover > .ui-arrow[data-direction="left"] { translate: -3px 0; }
+    a:hover > .ui-arrow[data-direction="down"] { translate: 0 3px; }
+    a:hover > .ui-arrow[data-direction="up-right"] { translate: 2px -2px; }
+  }
+  @supports (animation-timeline: view()) {
+    main > section:not(:first-child) h2:first-of-type {
+      animation: section-heading-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes section-heading-in {
+  from { opacity: .8; translate: 0 8px; }
+  to { opacity: 1; translate: 0; }
+}
+
+a.button:hover { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project-switch *, .main-nav a, .iser-nav a, a.button,
+  .gallery-item::after, .gallery-item img, .lightbox, .lightbox button {
+    transition: none;
+  }
+  .gallery-item:hover img { transform: none; }
+}
