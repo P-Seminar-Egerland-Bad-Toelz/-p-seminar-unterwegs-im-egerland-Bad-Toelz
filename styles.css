@@ -1137,7 +1137,12 @@ h3 {
 /* Pfeil unten rechts */
 
 .gallery-item::after {
-    content: "↗";
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5h5v5M19 5l-5 5M10 19H5v-5m0 5 5-5'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 22px;
+    border-radius: 50%;
 
     position: absolute;
 
@@ -1150,7 +1155,7 @@ h3 {
     display: grid;
     place-items: center;
 
-    background: rgba(29, 44, 40, 0.82);
+    background-color: rgba(29, 44, 40, 0.82);
 
     color: white;
 

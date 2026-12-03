@@ -24,7 +24,7 @@
     button.style.cssText = 'max-width: 100%; box-sizing: border-box; white-space: normal; text-align: left;';
     button.append(document.createTextNode(isLastPage ? 'Zurück zur Startseite ' : 'Weiter zu: ' + nextLink.textContent.trim() + ' '));
     const arrow = document.createElement('span');
-    arrow.textContent = '→';
+    arrow.className = 'ui-arrow';
     arrow.setAttribute('aria-hidden', 'true');
     button.append(arrow);
     nav.append(label, button);
@@ -54,9 +54,7 @@
             .site-tools > button { width: 44px; height: 44px; min-height: 44px; padding: 0; font-size: 0; border-radius: 50%; border-color: rgba(53,91,78,.16); background: rgba(248,245,237,.68); color: var(--moss); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
             .site-tools > .to-top { background: rgba(248,245,237,.68); color: var(--moss); }
             .site-tools > button:hover, .site-tools > button:focus-visible { background: rgba(248,245,237,.95); color: var(--moss); }
-            .site-tools > button::before { font-size: 20px; line-height: 1; }
-            .site-tools > .to-top::before { content: '↑'; }
-            .site-tools > .share-toggle::before { content: none; }
+            .site-tools > .to-top .ui-arrow { display: block; margin: auto; }
             .site-tools > .share-toggle svg { display: block; width: 20px; height: 20px; margin: auto; }
         }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
@@ -64,11 +62,11 @@
     document.head.append(style);
     const tools = document.createElement('div');
     tools.className = 'site-tools';
-    tools.innerHTML = `<button type="button" class="to-top" aria-label="Zurück nach oben" hidden>Nach oben ↑</button>
+    tools.innerHTML = `<button type="button" class="to-top" aria-label="Zurück nach oben" hidden>Nach oben <span class="ui-arrow" data-direction="up" aria-hidden="true"></span></button>
         <button type="button" class="share-toggle" aria-label="Seite teilen" aria-expanded="false" aria-controls="share-options">Teilen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8.2 10.8 15.8 6.2M8.2 13.2l7.6 4.6"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/></svg></button>
         <div class="share-options" id="share-options" hidden>
             <p><strong>Diese Seite teilen</strong></p>
-            <a class="share-whatsapp" target="_blank" rel="noopener noreferrer">Über WhatsApp teilen ↗</a>
+            <a class="share-whatsapp" target="_blank" rel="noopener noreferrer">Über WhatsApp teilen <span class="ui-arrow" data-direction="up-right" aria-hidden="true"></span></a>
             <button type="button" class="share-copy">Link kopieren</button>
             <p role="status" aria-live="polite"></p>
             <input type="text" aria-label="Link zum manuellen Kopieren" readonly hidden>
@@ -393,4 +391,4 @@ document.addEventListener('keydown', (event) => {
 
 });
 
-void import(new URL("design-arrows.js", document.currentScript.src));
+void import(new URL("design-motion.js", document.currentScript.src));
